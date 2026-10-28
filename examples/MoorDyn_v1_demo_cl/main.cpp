@@ -14,7 +14,7 @@ using namespace Upp;
 
 
 void Calculation(UVector<double> &tm, UVector<UVector<double>> &positions, UVector<UVector<double>> &velocities, double dx, double dy, double dz) {
-	UVector<UVector<Value>> positionsV = ReadCSVFile(AFX(GetExeFolder(), "mooring/positions.csv"), ',', false, false, '.', false, 1);
+	UVector<UVector<Value>> positionsV = ReadCSVFile(GetExeFolder() / "mooring/positions.csv", ',', false, false, '.', false, 1);
 	if (positionsV.IsEmpty())
 		throw Exc("File not found");
 	if (positionsV[0].size() != 7)
@@ -57,7 +57,7 @@ void Calculation(UVector<double> &tm, UVector<UVector<double>> &positions, UVect
 		for (int c = 0; c < 6; ++c) 
 			str << "," << positions[r][c];
     }
-    if (!SaveFile(AFX(GetExeFolder(), "mooring/positions_new.csv"), str))
+    if (!SaveFile(GetExeFolder() / "mooring/positions_new.csv", str))
 		throw Exc("Problem saving translated positions");
 
 	velocities.SetCount(num);
@@ -89,7 +89,7 @@ void Calculation(UVector<double> &tm, UVector<UVector<double>> &positions, UVect
 		for (int c = 0; c < 6; ++c) 
 			vstr << "," << velocities[r][c];
     }
-    if (!SaveFile(AFX(GetExeFolder(), "mooring/velocities.csv"), vstr))
+    if (!SaveFile(GetExeFolder() / "mooring/velocities.csv", vstr))
 		throw Exc("Problem saving translated positions");
 }
 
@@ -135,22 +135,22 @@ CONSOLE_APP_MAIN
 		if (version == 1) 
 	#ifdef _WIN64
 			#ifndef flagORIGINAL
-			pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/MoorDyn_v1.dll");
+			pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/MoorDyn_v1.dll";
 			#else
-			pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/original/MoorDyn_Win64.dll");
+			pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/original/MoorDyn_Win64.dll";
 			#endif
 	#else
 			#ifndef flagORIGINAL
-			pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/MoorDyn_v1_32.dll");
+			pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/MoorDyn_v1_32.dll";
 			#else
-			pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/original/MoorDyn_Win32.dll");
+			pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/original/MoorDyn_Win32.dll";
 			#endif
 	#endif		
 		else
 	#ifdef _WIN64
-			pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/MoorDyn_v1_5.dll");
+			pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/MoorDyn_v1_5.dll";
 	#else
-			pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/MoorDyn_v1_5_32.dll");
+			pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/MoorDyn_v1_5_32.dll";
 	#endif		
 		Cout() << "<path to DLL> ";
 		if (!IsTheIDE() && command.size() > cid)
@@ -159,32 +159,32 @@ CONSOLE_APP_MAIN
 #endif
 		
 		// Setting mooring folder
-		if (!RealizeDirectory(AFX(GetExeFolder(), "mooring")))
+		if (!RealizeDirectory(GetExeFolder() / "mooring"))
 			throw Exc(F("Error creating 'mooring' folder: %s", GetLastErrorMessage()));
 		
 		// Setting 'lines.txt'
 		Cout() << "<path to 'lines.txt'> ";
-		String linesPath = AFX(GetSourceFolder(), "mooring/lines.txt");
+		String linesPath = GetSourceFolder() / "mooring/lines.txt";
 		if (!IsTheIDE()) {
 			if (command.size() > cid)
 				linesPath = command[cid++];
 			else
 				throw Exc("Path to lines.txt file not found");
 		}
-		RealizeDirectory(AFX(GetExeFolder(), "mooring"));	
-		if (!FileCopy(linesPath, AFX(GetExeFolder(), "mooring/lines.txt")))
+		RealizeDirectory(GetExeFolder() / "mooring");	
+		if (!FileCopy(linesPath, GetExeFolder() / "mooring/lines.txt"))
 			throw Exc(F("Error copying 'lines' file: %s", GetLastErrorMessage()));
 					
 		// Setting 'positions.csv'			
 		Cout() << "<path to 'positions.csv'> ";
-		String positionsPath = AFX(GetSourceFolder(), "mooring/positions.csv");
+		String positionsPath = GetSourceFolder() / "mooring/positions.csv";
 		if (!IsTheIDE()) {
 			if (command.size() > cid)
 				positionsPath = command[cid++];
 			else
 				throw Exc("Path to positions.csv file not found");
 		}
-		if (!FileCopy(positionsPath, AFX(GetExeFolder(), "mooring/positions.csv")))
+		if (!FileCopy(positionsPath, GetExeFolder() / "mooring/positions.csv"))
 			throw Exc(F("Error copying 'positions' file: %s", GetLastErrorMessage()));
 	
 		// Translation to the positions.csv file
@@ -256,7 +256,7 @@ CONSOLE_APP_MAIN
 	        for (int c = 0; c < 6; ++c) 
 	            str << "," << fplat[r][c]/1000;
 	    }
-	    if (!SaveFile(AFX(GetExeFolder(), "mooring/forces.csv"), str))
+	    if (!SaveFile(GetExeFolder() / "mooring" / "forces.csv", str))
 			throw Exc("Problem saving forces");
 	    
 	} catch (Exc e) {

@@ -165,13 +165,13 @@ CONSOLE_APP_MAIN
 			String pathDLL;
 	#ifdef _WIN64
 			#ifndef flagORIGINAL
-				pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/MoorDyn_v2.dll");
+				pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/MoorDyn_v2.dll";
 			#else
-				pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/original/moordyn.dll");
+				pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/original/moordyn.dll";
 			#endif
 	#else
 			#ifndef flagORIGINAL
-				pathDLL = AFX(GetSourceFolder(), "../../unittest/.test/DLL/MoorDyn_v2_32.dll");
+				pathDLL = GetSourceFolder() / "../../unittest/.test/DLL/MoorDyn_v2_32.dll";
 			#else
 				throw Exc("Original 32 bits DLL is not available");
 			#endif
@@ -183,7 +183,7 @@ CONSOLE_APP_MAIN
 #endif
 	
 		// Setting mooring folder
-		if (!RealizeDirectory(AFX(GetExeFolder(), "mooring")))
+		if (!RealizeDirectory(GetExeFolder() / "mooring"))
 			throw Exc(F("Error creating 'mooring' folder: %s", GetLastErrorMessage()));
 		
 		String linesPath;
@@ -193,9 +193,9 @@ CONSOLE_APP_MAIN
 			else
 				throw Exc("Path to lines.txt file not found");
 		} else
-			linesPath = AFX(GetSourceFolder(), "mooring/lines.txt");
+			linesPath = GetSourceFolder() / "mooring" / "lines.txt";
 	
-		String newLinesPath = AFX(GetExeFolder(), "mooring/lines.txt");
+		String newLinesPath = GetExeFolder() / "mooring" / "lines.txt";
 		if (!FileCopy(linesPath, newLinesPath))
 			throw Exc(F("Error copying 'lines' file  from '%s' to '%s': %s", linesPath, newLinesPath, GetLastErrorMessage()));
 		linesPath = newLinesPath;

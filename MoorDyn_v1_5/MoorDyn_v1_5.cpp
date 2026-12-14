@@ -32,7 +32,7 @@ using namespace Upp;
 
 extern MoorDyn md_singleton;
 
-UArray<Point3D> fairleads;
+UArray<Value3D> fairleads;
 
 
 int LinesInit(double X[], double XD[]) noexcept {
@@ -125,13 +125,13 @@ int LinesInit(double X[], double XD[]) noexcept {
 	    	std::cout << "Error in MoorDyn_GetPointPos";	
 	    	return MOORDYN_UNHANDLED_ERROR;	
 		}
-		fairleads << Point3D(p[0], p[1], p[2]);
+		fairleads << Value3D(p[0], p[1], p[2]);
 	}
 	
 	Buffer<double> x(ndof), xd(ndof);
 	
 	for (int i = 0; i < fairleads.size(); ++i) {
-		Point3D point = clone(fairleads[i]);
+		Value3D point = clone(fairleads[i]);
 		point.TransRot(X[0], X[1], X[2], X[3], X[4], X[5], 0, 0, 0);
 		x[3*i]   = point.x;
 		x[3*i+1] = point.y;
@@ -157,12 +157,12 @@ int LinesInit(double X[], double XD[]) noexcept {
 
 int LinesCalc(double X[], double XD[], double Flines[], double* t_in, double* dt_in) noexcept {
 	int ndof = fairleads.size()*3;
-	Point3D c0(0, 0, 0);
+	Value3D c0(0, 0, 0);
 	
 	Buffer<double> x(ndof), xd(ndof), f(ndof);
-	UArray<Point3D> points = clone(fairleads);
+	UArray<Value3D> points = clone(fairleads);
 	for (int i = 0; i < points.size(); ++i) {
-		Point3D &p = points[i];
+		Value3D &p = points[i];
 		p.TransRot(X[0], X[1], X[2], X[3], X[4], X[5], c0.x, c0.y, c0.z, RotationOrder::ZYX);
 		x[3*i]   = p.x;
 		x[3*i+1] = p.y;

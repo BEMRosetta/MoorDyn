@@ -1019,7 +1019,7 @@ int DECLDIR LinesInit(double X[], double XD[])
 		{
 			for (lf=0; lf<nFairs; lf++) {
 				if (( abs( FairTens[lf]/FairTensLast[lf] - 1.0 ) > ICthresh ) || ( abs( FairTens[lf]/FairTensLast2[lf] - 1.0 ) > ICthresh ) )
-					break;				
+					break;
 			}
 			
 			if (lf == nFairs) {  // if we made it with all cases satisfying the threshold
@@ -1029,7 +1029,7 @@ int DECLDIR LinesInit(double X[], double XD[])
 		}
 	}
 	
-	for (int l=0; l < nLines; l++) 
+	for (int l=0; l < nLines; l++)
 	{
 		LineList[l].scaleDrag(1.0/ICDfac); // restore drag coefficients
 		LineList[l].setTime(0.0);		// reset time to zero so first output line doesn't start at > 0 s

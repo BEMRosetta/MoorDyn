@@ -33,13 +33,13 @@ void Calculation(UVector<double> &tm, UVector<UVector<double>> &positions, UVect
 	}	
 	
 	positions.SetCount(num);
-	const Point3D pos(dx , dy, dz), 
+	const Value3D pos(dx , dy, dz), 
 				  c0(0, 0, 0);
 	
 	for (int r = 0; r < num; ++r) {
 		Affine3d aff = GetTransform(Vector3D(positions0[r][0], positions0[r][1], positions0[r][2]), 
 									Vector3D(positions0[r][3], positions0[r][4], positions0[r][5]), c0);
-		Point3D npos;
+		Value3D npos;
 		TransRot(aff, pos, npos);
 		positions[r].SetCount(6);
 		positions[r][0] = npos[0];

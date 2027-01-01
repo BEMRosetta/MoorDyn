@@ -1,3 +1,6 @@
+@mkdir .\.test
+@mkdir .\.test\DLL
+@mkdir .\.test\DLL\original
 @del .\.test\*.* /q
 @del .\.test\DLL\*.* /q
 
